@@ -1,0 +1,109 @@
+/* =====================================================================
+   Loopline — Design Tokens
+   Direction: full-bleed video is the hero; UI chrome stays out of the way.
+   Near-black stage with one warm signal color (ember) reserved only for
+   "liked/active" states, so the accent always means something rather
+   than decorating everything.
+   ===================================================================== */
+
+:root {
+  /* Color */
+  --color-stage: #0a0a0c;        /* the video stage background */
+  --color-surface: #15151a;      /* cards, sheets, inputs */
+  --color-surface-raised: #1f1f26;
+  --color-ink: #f5f4f2;          /* primary text on dark */
+  --color-ink-muted: #a3a1ac;
+  --color-ember: #ff5a3c;        /* the ONE accent: likes, primary actions */
+  --color-ember-soft: rgba(255, 90, 60, 0.16);
+  --color-line: rgba(255, 255, 255, 0.1);
+  --color-danger: #ff5a5a;
+
+  /* Type */
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Consolas, monospace;
+
+  /* Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-stage);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  height: 100%;
+  overscroll-behavior-y: none;
+}
+
+#root {
+  height: 100vh;
+  width: 100%;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+textarea {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Respect reduced-motion preferences across the app */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Visible keyboard focus ring everywhere, styled to match the theme */
+:focus-visible {
+  outline: 2px solid var(--color-ember);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Thin, unobtrusive scrollbar for the feed and sheets */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: var(--radius-pill);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
